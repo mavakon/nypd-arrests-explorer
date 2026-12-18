@@ -198,7 +198,7 @@ def simplify_topo(features, eps):
     """Topology-preserving simplification: split every ring into arcs at vertices whose set of
     owning features changes, simplify each arc once in a canonical direction, and reuse that
     result for every ring sharing the arc, so neighbours keep identical borders (no slivers).
-    ponytail: assumes neighbours share exact vertices after 1e-5 rounding (true for this DCP
+    note: assumes neighbours share exact vertices after 1e-5 rounding (true for this DCP
     layer); a mapshaper/topojson pass would be needed for unrelated sources."""
     owners = defaultdict(set)
     for fi, f in enumerate(features):
@@ -351,7 +351,7 @@ def build_xfilter(P, ids, oidx, topk, rix, sx, cube, demo, cal_off, cal_pct, nP,
     check("data/x/cal_p*.json <= 400 KB (target)", not bigp, f"over target: {bigp}" if bigp else
           f"largest {max(v for k, v in sizes.items() if k.startswith('cal_p')):,} B")
     big = {k: v for k, v in sizes.items() if v > X_MAX}
-    # reported, not fatal: the coordinator decides on encoding changes (see OVER lines in the size report)
+    # reported, not fatal (see OVER lines in the size report)
     check("data/x files <= 1.5 MB (budget, warning only)", not big, f"over budget: {big}" if big else f"largest {max(sizes.values()):,} B")
 
     # ---- checks
